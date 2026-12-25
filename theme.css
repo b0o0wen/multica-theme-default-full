@@ -969,3 +969,18 @@
   top: 0;
   right: 0.25rem;
 }
+
+/* 0.17.3 给列表列加了 bg-sidebar，而 0.17.0 主题的 --accent 与 --sidebar 几乎同色，
+   导致聊天列表当前项和悬停高亮看不见；恢复 0.17.0 列表列透出 page-canvas 的底色。 */
+[data-mc="sidebar"][data-slot="list-column"] {
+  background-color: var(--page-canvas);
+}
+
+/* 0.17.3 给左侧导航面板和列表列加了 bg-sidebar，在 0.17.0 主题下与行悬停/选中色几乎相同；
+   恢复 0.17.0 透出 page-canvas 的底色，保证悬停和当前项可见。 */
+[data-mc="sidebar"][data-slot="space-panel"] {
+  background-color: var(--page-canvas);
+}
+[data-mc="sidebar"] [data-slot="panel-sticky-collapse"][data-stuck="true"] {
+  background-color: var(--page-canvas);
+}
