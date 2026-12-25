@@ -1,0 +1,890 @@
+/*
+ * Default Full  ·  Multica v0.17.0  ·  Theme API v1
+ *
+ * 搜索 .theme-light 或 .theme-dark 进入对应模式。两个模式可独立修改。
+ * 快速调整可搜 --page-canvas（页面）、--brand（强调色）、--radius（圆角）、
+ * --issue-row-height（任务行高）和 --font-cjk（中文字体）。
+ *
+ * 基础值取自此版本桌面端实际加载的 CSS，组件值取自同版本 theme-variables.ts。
+ * var() 保留变量之间的联动。initial 让组件使用所在页面的默认值。
+ * 标签按用户选色显示，侧栏悬停色随底色变化。相应声明保留在注释中，可按需启用。
+ * “设置 → 外观”里单独选择的字体、密度和阅读宽度仍优先于主题。
+ * 桌面端保存文件即可热更新。修改前可保留一份压缩包以便恢复。
+ */
+
+/* =====================  浅色模式  ===================== */
+.theme-light {
+  /* 01  界面颜色、侧栏、品牌色与图表 */
+  --app-shell: oklch(96.4435% .001327 286.375);  /* 窗口外框、工具栏、标签栏与底栏 */
+  --page-canvas: oklch(98.8087% 0 0);  /* 任务列表、看板、对话的页面底色 */
+  --surface: oklch(100% 0 0);  /* 卡片和面板 */
+  --surface-foreground: oklch(14.1% .005 285.823);
+  --surface-raised: oklch(100% 0 0);  /* 浮层与菜单 */
+  --surface-hover: oklch(96.7% .001 286.375);
+  --surface-selected: oklch(95% .002 286.375);
+  --surface-selected-foreground: oklch(14.1% .005 285.823);
+  --surface-border: oklch(92% .004 286.32);
+  --background: var(--page-canvas);
+  --foreground: oklch(14.1% .005 285.823);
+  --card: var(--surface);
+  --card-foreground: oklch(14.1% .005 285.823);
+  --popover: var(--surface-raised);
+  --popover-foreground: oklch(14.1% .005 285.823);
+  --primary: oklch(21% .006 285.885);
+  --primary-foreground: oklch(98.5% 0 0);
+  --secondary: oklch(96.7% .001 286.375);
+  --secondary-foreground: oklch(21% .006 285.885);
+  --muted: oklch(96.7% .001 286.375);
+  --muted-foreground: oklch(50.5% .016 285.938);  /* 次要文字 */
+  --faint-foreground: oklch(60.6% .016 285.938);  /* 弱提示图标 */
+  --accent: oklch(96.7% .001 286.375);
+  --accent-foreground: oklch(21% .006 285.885);
+  --border: oklch(94.5% .003 286.32);
+  --input: oklch(92% .004 286.32);
+  --ring: oklch(70.5% .015 286.067);
+
+  --sidebar: oklch(96.4435% .001327 286.375);
+  --sidebar-foreground: oklch(14.1% .005 285.823);
+  --sidebar-primary: oklch(21% .006 285.885);
+  --sidebar-primary-foreground: oklch(98.5% 0 0);
+  --sidebar-accent: oklch(93.5% .003 286.375);
+  --sidebar-accent-foreground: oklch(21% .006 285.885);
+  --sidebar-border: oklch(92% .004 286.32);
+  --sidebar-ring: oklch(70.5% .015 286.067);
+  --brand: oklch(56.0795% .194499 256.413);  /* 链接、复选框与选区 */
+  --brand-foreground: oklch(98.5% 0 0);
+
+  --button-primary: var(--primary);
+  --button-primary-foreground: var(--primary-foreground);
+  --button-primary-border: transparent;  /* 默认按钮使用透明边框 */
+  --destructive: oklch(57.7% .245 27.325);
+  --success: oklch(55% .16 145);
+  --warning: oklch(75% .16 85);
+  --info: oklch(55% .18 250);
+
+  --chart-1: oklch(55% .16 255);
+  --chart-2: oklch(66% .13 255);
+  --chart-3: oklch(76% .1 255);
+  --chart-4: oklch(85% .06 255);
+  --chart-5: oklch(92% .03 255);
+  --find-match: oklch(92% .15 100);
+  --find-match-active: oklch(82% .17 62);
+  --find-match-foreground: oklch(22% .03 92);
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: oklch(0% 0 0 / .16);
+  --scrollbar-thumb-hover: oklch(0% 0 0 / .34);
+
+  /* 02  任务状态、优先级与合并请求 */
+  --status-backlog: var(--muted-foreground);
+  --status-todo: var(--muted-foreground);
+  --status-in-progress: var(--warning);
+  --status-in-review: var(--success);
+  --status-done: var(--info);
+  --status-blocked: var(--destructive);
+  --status-cancelled: var(--muted-foreground);
+  --priority-urgent: var(--destructive);
+  --priority-high: oklch(68% .18 50);
+  --priority-medium: var(--warning);
+  --priority-low: var(--info);
+  --priority-none: var(--muted-foreground);
+  --pr-open: oklch(59.6% 0.145 163.225);
+  --pr-merged: initial;  /* 图标及底色 oklch(54.1% 0.281 293.009)，徽标文字 oklch(49.1% 0.27 292.581) */
+  --pr-closed: oklch(58.6% 0.253 17.585);
+
+  /* 03  标签、自定义状态与选项色板 */
+  /* 默认逐项保留自选色。需要统一一个色系时，取消对应行的注释即可。 */
+  /* --palette-gray: #6b7280; */
+  /* --palette-red: #ef4444; */
+  /* --palette-orange: #f97316; */
+  /* --palette-yellow: #eab308; */
+  /* --palette-green: #22c55e; */
+  /* --palette-teal: #14b8a6; */
+  /* --palette-blue: #3b82f6; */
+  /* --palette-indigo: #6366f1; */
+  /* --palette-purple: #a855f7; */
+  /* --palette-pink: #ec4899; */
+  /* 标签文字根据底色亮度在 #111827 和 #f9fafb 之间自动切换。 */
+  /* --label-chip-color: #111827; */
+
+  /* 04  圆角、阴影与图标 */
+  --radius: .5rem;  /* 大部分圆角依此按比例计算 */
+  --surface-shadow: 0 1px 2px #0f172a0a, 0 1px 1px #0f172a08;
+  --floating-shadow: 0 20px 50px -12px #0f172a24, 0 4px 14px -2px #0f172a0f;
+  --menu-shadow: 0 8px 24px #0f172a14, 0 2px 6px #0f172a0d;
+  --tooltip: oklch(21% .006 285.885);
+  --tooltip-foreground: oklch(98.5% 0 0);  /* 浅色和深色下，提示框都使用深色模式的文字颜色 */
+  --tooltip-shadow: 0 4px 12px #0f172a29, 0 1px 3px #0f172a1f;
+  --icon-stroke-width: 2;
+
+  /* 05  字体、字号与行高 */
+  --font-ui: var(--font-ui-inter, "Inter Variable", "Inter");  /* Inter，沿用各端内置字体 */
+  --font-cjk: var(--font-cjk-sans);  /* 根据语言自动选择简中、繁中和日文字体 */
+  --font-content-latin: var(--font-ui);
+  --font-content-cjk: var(--font-cjk);
+  --font-mono: var(--font-ui-mono, "Geist Mono Variable", "Geist Mono"), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;  /* Geist Mono，保留系统等宽后备字体 */
+  --content-leading: 1.625;
+  --content-leading-cjk: 1.75;  /* 中文、日文与韩文正文行高 */
+
+  --text-micro: calc(11px * var(--font-scale, 1));  /* 计数、徽标和时间 */
+  --text-micro--line-height: calc(15px * var(--font-scale, 1));
+  --text-caption: calc(12px * var(--font-scale, 1));  /* 标签、快捷键与提示 */
+  --text-caption--line-height: calc(16px * var(--font-scale, 1));
+  --text-label: calc(13px * var(--font-scale, 1));  /* 元信息和属性 */
+  --text-label--line-height: calc(18px * var(--font-scale, 1));
+  --text-body: calc(14px * var(--font-scale, 1));  /* 界面正文 */
+  --text-body--line-height: calc(20px * var(--font-scale, 1));
+  --text-body-lg: calc(15px * var(--font-scale, 1));
+  --text-body-lg--line-height: calc(22px * var(--font-scale, 1));
+  --text-title-sm: calc(16px * var(--font-scale, 1));
+  --text-title-sm--line-height: calc(24px * var(--font-scale, 1));
+  --text-title: calc(18px * var(--font-scale, 1));
+  --text-title--line-height: calc(28px * var(--font-scale, 1));
+  --text-title-lg: calc(20px * var(--font-scale, 1));
+  --text-title-lg--line-height: calc(28px * var(--font-scale, 1));
+  --text-display-sm: calc(24px * var(--font-scale, 1));
+  --text-display-sm--line-height: calc(32px * var(--font-scale, 1));
+  --text-display: calc(36px * var(--font-scale, 1));
+  --text-display--line-height: calc(40px * var(--font-scale, 1));
+
+  /* 06  按钮、输入框、菜单与弹窗 */
+  --button-radius: var(--radius);
+  --button-radius-sm: calc(var(--radius) * 0.75);
+  --button-height-xs: 1.5rem;
+  --button-height-sm: 1.75rem;
+  --button-height-default: 2rem;
+  --button-height-lg: 2.25rem;
+  --button-padding-xs: .5rem;
+  --button-padding-sm: .625rem;
+  --button-padding-default: .625rem;
+  --button-padding-lg: .625rem;
+  --button-gap-xs: .25rem;
+  --button-gap-sm: .25rem;
+  --button-gap-default: .375rem;
+  --button-gap-lg: .375rem;
+  --input-radius: var(--radius);
+  --card-radius: calc(var(--radius) * 1.5);
+  --menu-radius: calc(var(--radius) * 1.5);
+  --menu-item-radius: calc(var(--radius) * 0.75);
+  --menu-item-hover-background: var(--accent);
+  --menu-item-hover-color: var(--accent-foreground);
+  --display-chip-pressed-background: var(--input);
+  --display-chip-pressed-color: var(--foreground);
+
+  --switch-checked-background: var(--primary);
+  --switch-unchecked-background: var(--input);
+  --switch-checked-thumb: var(--background);
+  --switch-unchecked-thumb: var(--background);
+  --switch-border-color: transparent;
+  --popover-radius: var(--radius);
+  --floating-border-color: color-mix(in oklab, var(--surface-border), var(--foreground) 6%);
+  --dialog-radius: calc(var(--radius) * 1.5);
+  --tooltip-radius: var(--radius);
+  --avatar-radius: calc(infinity * 1px);
+  --label-radius: calc(infinity * 1px);
+
+  /* 07  页面、左侧图标栏与导航 */
+  --page-radius: calc(var(--radius) * 1.5);
+  --page-border-color: var(--surface-border);
+  --page-shadow: var(--surface-shadow);
+  --rail-item-radius: calc(var(--radius) * 1.5);
+  --rail-item-color: var(--muted-foreground);
+  /* 侧栏强调色的 60% 不透明度，由组件在当前背景上混合。 */
+  /* --rail-item-hover-background: color-mix(in oklab, var(--sidebar-accent) 60%, transparent); */
+  --rail-item-active-background: var(--sidebar-accent);
+  --rail-item-active-color: var(--sidebar-accent-foreground);
+
+  --nav-item-height: 2rem;
+  --nav-item-padding-y: 0.375rem;
+  --nav-item-radius: var(--radius);
+  --nav-item-color: var(--muted-foreground);
+  --nav-item-hover-background: var(--surface-hover);
+  --nav-item-hover-color: var(--foreground);
+  --nav-item-active-background: var(--surface-selected);
+  --nav-item-active-color: var(--surface-selected-foreground);
+
+  /* 08  窗口背景与玻璃效果 */
+  --backdrop: none;  /* none 关闭背景图层 */
+  --backdrop-color: var(--app-shell);
+  --glass-opacity: 100%;
+  --glass-blur: 0px;
+  --frame-glass-opacity: var(--glass-opacity, 100%);
+  --frame-glass-blur: var(--glass-blur, 0px);
+
+  /* 09  布局、阅读区、聊天与评论间距 */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --page-padding-x: var(--space-md, 1rem);
+  --sidebar-panel-width: 280px;  /* 手动拖动侧栏后，以保存的宽度为准 */
+  --content-max-width: clamp(56rem, 70cqi, 70rem);  /* 阅读区最大宽度 */
+  --object-page-max-width: 760px;
+  --reading-gutter-compact: initial;  /* 任务 2.25rem，文档和聊天 2rem，窄文档和对象页使用 --space-lg */
+  --reading-gutter-desktop: initial;  /* 任务 max(3.5rem, var(--space-xl, 2rem))，文档 4rem，聊天 3rem */
+  --detail-page-padding-y: var(--space-xl, 2rem);
+  --detail-section-gap: 2rem;
+  --chat-message-padding-y: 0.5rem;
+  --comment-card-padding-x: 1rem;
+  --comment-card-padding-y: 0.75rem;
+  --comment-body-indent: 2rem;
+
+  /* 10  任务列表与看板 */
+  --issue-row-height: 36px;  /* 任务行高 */
+  --issue-row-padding-x: 1rem;
+  --issue-row-hover-background: var(--surface-hover);
+  --issue-row-selected-background: var(--surface-selected);
+  --issue-row-identifier-color: var(--muted-foreground);
+  --issue-group-header-height: 2.5rem;
+  --issue-group-header-radius: var(--radius);
+  --issue-group-header-background: var(--muted);
+  --issue-group-header-hover-background: var(--accent);
+
+  --board-column-radius: calc(var(--radius) * 1.5);
+  --board-column-background: color-mix(in oklab, var(--muted) 40%, transparent);
+  --board-card-radius: var(--radius);
+  --board-card-background: var(--surface);
+  --board-card-hover-background: var(--surface-hover);
+  --board-card-border-color: var(--surface-border);
+  --board-card-shadow: var(--surface-shadow);
+  --board-card-padding-y: var(--space-sm, 0.75rem);
+  --board-card-padding-x: 0.625rem;
+  --board-card-gap: var(--space-xs, 0.5rem);
+
+  /* 11  正文、标题、列表、链接、引用与表格 */
+  --h1-font: var(--font-content);
+  --h1-weight: 600;
+  --h1-style: normal;
+  --h1-variant: normal;
+  --h1-letter-spacing: normal;
+  --h1-line-height: 1.3;
+  --h1-color: currentColor;
+
+  --h2-font: var(--font-content);
+  --h2-weight: 600;
+  --h2-style: normal;
+  --h2-variant: normal;
+  --h2-letter-spacing: normal;
+  --h2-line-height: 1.35;
+  --h2-color: currentColor;
+
+  --h3-font: var(--font-content);
+  --h3-weight: 600;
+  --h3-style: normal;
+  --h3-variant: normal;
+  --h3-letter-spacing: normal;
+  --h3-line-height: 1.4;
+  --h3-color: currentColor;
+
+  --h4-font: var(--font-content);
+  --h4-weight: 600;
+  --h4-style: normal;
+  --h4-variant: normal;
+  --h4-letter-spacing: normal;
+  --h4-line-height: 1.45;
+  --h4-color: currentColor;
+
+  --h5-font: var(--font-content);
+  --h5-weight: 600;
+  --h5-style: normal;
+  --h5-variant: normal;
+  --h5-letter-spacing: normal;
+  --h5-line-height: 1.5;
+  --h5-color: currentColor;
+
+  --h6-font: var(--font-content);
+  --h6-weight: 600;
+  --h6-style: normal;
+  --h6-variant: normal;
+  --h6-letter-spacing: normal;
+  --h6-line-height: 1.5;
+  --h6-color: var(--muted-foreground);
+
+  --paragraph-spacing: 0.625rem;
+
+  --list-indent: 1.25rem;
+  --list-indent-ordered: 1.5rem;
+  --list-item-spacing: 0.25rem;
+  --list-marker-color: var(--muted-foreground);
+  --checkbox-size: 0.95rem;
+  --checkbox-color: var(--brand);
+  --checklist-done-color: var(--muted-foreground);
+
+  --link-color: var(--brand);
+  --link-decoration: underline;
+  --link-decoration-color: color-mix(in srgb, var(--brand) 40%, transparent);
+  --link-decoration-color-hover: var(--brand);
+  --link-underline-offset: 2px;
+  --mention-color: var(--primary);
+  --mention-weight: 600;
+  --bold-weight: 600;
+  --bold-color: currentColor;
+  --italic-color: currentColor;
+  --strikethrough-color: var(--muted-foreground);
+  --highlight-background: color-mix(in srgb, #facc15 45%, transparent);
+  --highlight-radius: 0.2em;
+
+  --blockquote-border-width: 3px;
+  --blockquote-border-color: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+  --blockquote-padding: 0.75rem;
+  --blockquote-color: var(--muted-foreground);
+  --blockquote-background: transparent;
+  --blockquote-style: italic;
+  --hr-color: var(--border);
+  --hr-thickness: 1px;
+
+  --table-border-width: 1px;
+  --table-border-color: var(--border);
+  --table-radius: var(--radius);
+  --table-header-background: color-mix(in srgb, var(--muted) 50%, transparent);
+  --table-header-color: var(--muted-foreground);
+  --table-header-weight: 500;
+  --table-row-hover-background: color-mix(in srgb, var(--muted) 30%, transparent);
+  --table-cell-padding: 0.5rem 0.75rem;
+
+  /* 12  行内代码、代码块与语法高亮 */
+  --code-background: color-mix(in srgb, var(--foreground) 3%, transparent);
+  --code-border-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --code-color: color-mix(in srgb, var(--foreground) 75%, transparent);
+  --code-padding: 0.125rem 0.375rem;
+  --code-radius: var(--radius-sm);
+  --code-block-background: var(--muted);
+  --code-block-border: none;
+  --code-block-radius: var(--radius);
+  --code-block-padding: 0.75rem 1rem;
+  --code-block-color: var(--foreground);
+  --code-block-line-height: 1.6;
+
+  --code-keyword: oklch(0.55 0.16 255);
+  --code-string: oklch(0.55 0.14 155);
+  --code-comment: var(--muted-foreground);
+  --code-number: oklch(0.58 0.16 30);
+  --code-function: oklch(0.55 0.14 280);
+  --code-property: oklch(0.58 0.12 60);
+  --code-variable: oklch(0.58 0.14 20);
+  --code-type: oklch(0.55 0.14 200);
+  --code-deletion: oklch(0.55 0.2 25);
+  --code-tag: oklch(0.55 0.16 255);
+  --code-punctuation: var(--muted-foreground);
+}
+
+/* 在编辑器内部解析字号，让标题和代码跟随“外观”中的正文字号。 */
+.theme-light .rich-text-editor {
+  --text-micro: calc(11px * var(--content-size));
+  --text-micro--line-height: calc(15px * var(--content-size));
+  --text-caption: calc(12px * var(--content-size));
+  --text-caption--line-height: calc(16px * var(--content-size));
+  --text-label: calc(13px * var(--content-size));
+  --text-label--line-height: calc(18px * var(--content-size));
+  --text-body: calc(14px * var(--content-size));
+  --text-body--line-height: calc(20px * var(--content-size));
+  --text-body-lg: calc(15px * var(--content-size));
+  --text-body-lg--line-height: calc(22px * var(--content-size));
+  --text-title-sm: calc(16px * var(--content-size));
+  --text-title-sm--line-height: calc(24px * var(--content-size));
+  --text-title: calc(18px * var(--content-size));
+  --text-title--line-height: calc(28px * var(--content-size));
+  --text-display-sm: calc(24px * var(--content-size));
+  --text-display-sm--line-height: calc(32px * var(--content-size));
+
+  --h1-size: var(--text-display-sm);
+  --h2-size: var(--text-title);
+  --h3-size: var(--text-body-lg);
+  --h4-size: var(--text-body);
+  --h5-size: var(--text-label);
+  --h6-size: var(--text-caption);
+  --code-font-size: var(--text-body);
+  --code-block-font-size: var(--text-label);
+}
+
+/* =====================  深色模式  ===================== */
+.theme-dark {
+  /* 01  界面颜色、侧栏、品牌色与图表 */
+  --app-shell: oklch(14.8% .005 285.823);  /* 窗口外框、工具栏、标签栏与底栏 */
+  --page-canvas: oklch(17.5% .005 285.823);  /* 任务列表、看板、对话的页面底色 */
+  --surface: oklch(20.5% .006 285.885);  /* 卡片和面板 */
+  --surface-foreground: oklch(98.5% 0 0);
+  --surface-raised: oklch(24.8% .007 285.885);  /* 浮层与菜单 */
+  --surface-hover: oklch(28.6% .006 286.033);
+  --surface-selected: oklch(30.8% .006 286.033);
+  --surface-selected-foreground: oklch(98.5% 0 0);
+  --surface-border: oklch(100% 0 0 / .09);
+  --background: var(--page-canvas);
+  --foreground: oklch(98.5% 0 0);
+  --card: var(--surface);
+  --card-foreground: oklch(98.5% 0 0);
+  --popover: var(--surface-raised);
+  --popover-foreground: oklch(98.5% 0 0);
+  --primary: oklch(92% .004 286.32);
+  --primary-foreground: oklch(21% .006 285.885);
+  --secondary: oklch(28.6% .006 286.033);
+  --secondary-foreground: oklch(98.5% 0 0);
+  --muted: oklch(28.6% .006 286.033);
+  --muted-foreground: oklch(70.5% .015 286.067);  /* 次要文字 */
+  --faint-foreground: oklch(60% .015 286.067);  /* 弱提示图标 */
+  --accent: oklch(28.6% .006 286.033);
+  --accent-foreground: oklch(98.5% 0 0);
+  --border: oklch(100% 0 0 / .06);
+  --input: oklch(100% 0 0 / .15);
+  --ring: oklch(55.2% .016 285.938);
+
+  --sidebar: oklch(20.5% .006 285.885);
+  --sidebar-foreground: oklch(98.5% 0 0);
+  --sidebar-primary: oklch(48.8% .243 264.376);
+  --sidebar-primary-foreground: oklch(98.5% 0 0);
+  --sidebar-accent: oklch(28.6% .006 286.033);
+  --sidebar-accent-foreground: oklch(98.5% 0 0);
+  --sidebar-border: oklch(100% 0 0 / .1);
+  --sidebar-ring: oklch(55.2% .016 285.938);
+  --brand: oklch(65% .16 255);  /* 链接、复选框与选区 */
+  --brand-foreground: oklch(98.5% 0 0);
+
+  --button-primary: var(--primary);
+  --button-primary-foreground: var(--primary-foreground);
+  --button-primary-border: transparent;  /* 默认按钮使用透明边框 */
+  --destructive: oklch(70.4% .191 22.216);
+  --success: oklch(65% .15 145);
+  --warning: oklch(70% .16 85);
+  --info: oklch(65% .18 250);
+
+  --chart-1: oklch(72% .16 255);
+  --chart-2: oklch(62% .13 255);
+  --chart-3: oklch(52% .1 255);
+  --chart-4: oklch(42% .06 255);
+  --chart-5: oklch(32% .03 255);
+  --find-match: oklch(82% .16 100);
+  --find-match-active: oklch(76% .18 60);
+  --find-match-foreground: oklch(18% .02 92);
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: oklch(100% 0 0 / .17);
+  --scrollbar-thumb-hover: oklch(100% 0 0 / .35);
+
+  /* 02  任务状态、优先级与合并请求 */
+  --status-backlog: var(--muted-foreground);
+  --status-todo: var(--muted-foreground);
+  --status-in-progress: var(--warning);
+  --status-in-review: var(--success);
+  --status-done: var(--info);
+  --status-blocked: var(--destructive);
+  --status-cancelled: var(--muted-foreground);
+  --priority-urgent: var(--destructive);
+  --priority-high: oklch(72% .17 50);
+  --priority-medium: var(--warning);
+  --priority-low: var(--info);
+  --priority-none: var(--muted-foreground);
+  --pr-open: oklch(76.5% 0.177 163.223);
+  --pr-merged: oklch(70.2% 0.183 293.541);
+  --pr-closed: oklch(71.2% 0.194 13.428);
+
+  /* 03  标签、自定义状态与选项色板 */
+  /* 默认逐项保留自选色。需要统一一个色系时，取消对应行的注释即可。 */
+  /* --palette-gray: #6b7280; */
+  /* --palette-red: #ef4444; */
+  /* --palette-orange: #f97316; */
+  /* --palette-yellow: #eab308; */
+  /* --palette-green: #22c55e; */
+  /* --palette-teal: #14b8a6; */
+  /* --palette-blue: #3b82f6; */
+  /* --palette-indigo: #6366f1; */
+  /* --palette-purple: #a855f7; */
+  /* --palette-pink: #ec4899; */
+  /* 标签文字根据底色亮度在 #111827 和 #f9fafb 之间自动切换。 */
+  /* --label-chip-color: #111827; */
+
+  /* 04  圆角、阴影与图标 */
+  --radius: .5rem;  /* 大部分圆角依此按比例计算 */
+  --surface-shadow: 0 1px 2px #00000042;
+  --floating-shadow: inset 0 1px 0 0 oklch(100% 0 0 / .08), 0 28px 64px -10px #000000b8, 0 8px 22px -4px #00000070;
+  --menu-shadow: 0 12px 32px -4px #0000008a, 0 4px 10px -2px #00000052;
+  --tooltip: oklch(30% .006 286.033);
+  --tooltip-foreground: oklch(98.5% 0 0);  /* 浅色和深色下，提示框都使用深色模式的文字颜色 */
+  --tooltip-shadow: 0 0 0 1px oklch(100% 0 0 / .1), 0 8px 24px #0006;
+  --icon-stroke-width: 2;
+
+  /* 05  字体、字号与行高 */
+  --font-ui: var(--font-ui-inter, "Inter Variable", "Inter");  /* Inter，沿用各端内置字体 */
+  --font-cjk: var(--font-cjk-sans);  /* 根据语言自动选择简中、繁中和日文字体 */
+  --font-content-latin: var(--font-ui);
+  --font-content-cjk: var(--font-cjk);
+  --font-mono: var(--font-ui-mono, "Geist Mono Variable", "Geist Mono"), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;  /* Geist Mono，保留系统等宽后备字体 */
+  --content-leading: 1.625;
+  --content-leading-cjk: 1.75;  /* 中文、日文与韩文正文行高 */
+
+  --text-micro: calc(11px * var(--font-scale, 1));  /* 计数、徽标和时间 */
+  --text-micro--line-height: calc(15px * var(--font-scale, 1));
+  --text-caption: calc(12px * var(--font-scale, 1));  /* 标签、快捷键与提示 */
+  --text-caption--line-height: calc(16px * var(--font-scale, 1));
+  --text-label: calc(13px * var(--font-scale, 1));  /* 元信息和属性 */
+  --text-label--line-height: calc(18px * var(--font-scale, 1));
+  --text-body: calc(14px * var(--font-scale, 1));  /* 界面正文 */
+  --text-body--line-height: calc(20px * var(--font-scale, 1));
+  --text-body-lg: calc(15px * var(--font-scale, 1));
+  --text-body-lg--line-height: calc(22px * var(--font-scale, 1));
+  --text-title-sm: calc(16px * var(--font-scale, 1));
+  --text-title-sm--line-height: calc(24px * var(--font-scale, 1));
+  --text-title: calc(18px * var(--font-scale, 1));
+  --text-title--line-height: calc(28px * var(--font-scale, 1));
+  --text-title-lg: calc(20px * var(--font-scale, 1));
+  --text-title-lg--line-height: calc(28px * var(--font-scale, 1));
+  --text-display-sm: calc(24px * var(--font-scale, 1));
+  --text-display-sm--line-height: calc(32px * var(--font-scale, 1));
+  --text-display: calc(36px * var(--font-scale, 1));
+  --text-display--line-height: calc(40px * var(--font-scale, 1));
+
+  /* 06  按钮、输入框、菜单与弹窗 */
+  --button-radius: var(--radius);
+  --button-radius-sm: calc(var(--radius) * 0.75);
+  --button-height-xs: 1.5rem;
+  --button-height-sm: 1.75rem;
+  --button-height-default: 2rem;
+  --button-height-lg: 2.25rem;
+  --button-padding-xs: .5rem;
+  --button-padding-sm: .625rem;
+  --button-padding-default: .625rem;
+  --button-padding-lg: .625rem;
+  --button-gap-xs: .25rem;
+  --button-gap-sm: .25rem;
+  --button-gap-default: .375rem;
+  --button-gap-lg: .375rem;
+  --input-radius: var(--radius);
+  --card-radius: calc(var(--radius) * 1.5);
+  --menu-radius: calc(var(--radius) * 1.5);
+  --menu-item-radius: calc(var(--radius) * 0.75);
+  --menu-item-hover-background: var(--accent);
+  --menu-item-hover-color: var(--accent-foreground);
+  --display-chip-pressed-background: var(--input);
+  --display-chip-pressed-color: var(--foreground);
+
+  --switch-checked-background: var(--primary);
+  --switch-unchecked-background: color-mix(in oklab, var(--input) 80%, transparent);
+  --switch-checked-thumb: var(--primary-foreground);
+  --switch-unchecked-thumb: var(--foreground);
+  --switch-border-color: transparent;
+  --popover-radius: var(--radius);
+  --floating-border-color: color-mix(in oklab, var(--surface-border), var(--foreground) 6%);
+  --dialog-radius: calc(var(--radius) * 1.5);
+  --tooltip-radius: var(--radius);
+  --avatar-radius: calc(infinity * 1px);
+  --label-radius: calc(infinity * 1px);
+
+  /* 07  页面、左侧图标栏与导航 */
+  --page-radius: calc(var(--radius) * 1.5);
+  --page-border-color: var(--surface-border);
+  --page-shadow: var(--surface-shadow);
+  --rail-item-radius: calc(var(--radius) * 1.5);
+  --rail-item-color: var(--muted-foreground);
+  /* 侧栏强调色的 60% 不透明度，由组件在当前背景上混合。 */
+  /* --rail-item-hover-background: color-mix(in oklab, var(--sidebar-accent) 60%, transparent); */
+  --rail-item-active-background: var(--sidebar-accent);
+  --rail-item-active-color: var(--sidebar-accent-foreground);
+
+  --nav-item-height: 2rem;
+  --nav-item-padding-y: 0.375rem;
+  --nav-item-radius: var(--radius);
+  --nav-item-color: var(--muted-foreground);
+  --nav-item-hover-background: var(--surface-hover);
+  --nav-item-hover-color: var(--foreground);
+  --nav-item-active-background: var(--surface-selected);
+  --nav-item-active-color: var(--surface-selected-foreground);
+
+  /* 08  窗口背景与玻璃效果 */
+  --backdrop: none;  /* none 关闭背景图层 */
+  --backdrop-color: var(--app-shell);
+  --glass-opacity: 100%;
+  --glass-blur: 0px;
+  --frame-glass-opacity: var(--glass-opacity, 100%);
+  --frame-glass-blur: var(--glass-blur, 0px);
+
+  /* 09  布局、阅读区、聊天与评论间距 */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --page-padding-x: var(--space-md, 1rem);
+  --sidebar-panel-width: 280px;  /* 手动拖动侧栏后，以保存的宽度为准 */
+  --content-max-width: clamp(56rem, 70cqi, 70rem);  /* 阅读区最大宽度 */
+  --object-page-max-width: 760px;
+  --reading-gutter-compact: initial;  /* 任务 2.25rem，文档和聊天 2rem，窄文档和对象页使用 --space-lg */
+  --reading-gutter-desktop: initial;  /* 任务 max(3.5rem, var(--space-xl, 2rem))，文档 4rem，聊天 3rem */
+  --detail-page-padding-y: var(--space-xl, 2rem);
+  --detail-section-gap: 2rem;
+  --chat-message-padding-y: 0.5rem;
+  --comment-card-padding-x: 1rem;
+  --comment-card-padding-y: 0.75rem;
+  --comment-body-indent: 2rem;
+
+  /* 10  任务列表与看板 */
+  --issue-row-height: 36px;  /* 任务行高 */
+  --issue-row-padding-x: 1rem;
+  --issue-row-hover-background: var(--surface-hover);
+  --issue-row-selected-background: var(--surface-selected);
+  --issue-row-identifier-color: var(--muted-foreground);
+  --issue-group-header-height: 2.5rem;
+  --issue-group-header-radius: var(--radius);
+  --issue-group-header-background: var(--muted);
+  --issue-group-header-hover-background: var(--accent);
+
+  --board-column-radius: calc(var(--radius) * 1.5);
+  --board-column-background: color-mix(in oklab, var(--muted) 40%, transparent);
+  --board-card-radius: var(--radius);
+  --board-card-background: var(--surface);
+  --board-card-hover-background: var(--surface-hover);
+  --board-card-border-color: var(--surface-border);
+  --board-card-shadow: var(--surface-shadow);
+  --board-card-padding-y: var(--space-sm, 0.75rem);
+  --board-card-padding-x: 0.625rem;
+  --board-card-gap: var(--space-xs, 0.5rem);
+
+  /* 11  正文、标题、列表、链接、引用与表格 */
+  --h1-font: var(--font-content);
+  --h1-weight: 600;
+  --h1-style: normal;
+  --h1-variant: normal;
+  --h1-letter-spacing: normal;
+  --h1-line-height: 1.3;
+  --h1-color: currentColor;
+
+  --h2-font: var(--font-content);
+  --h2-weight: 600;
+  --h2-style: normal;
+  --h2-variant: normal;
+  --h2-letter-spacing: normal;
+  --h2-line-height: 1.35;
+  --h2-color: currentColor;
+
+  --h3-font: var(--font-content);
+  --h3-weight: 600;
+  --h3-style: normal;
+  --h3-variant: normal;
+  --h3-letter-spacing: normal;
+  --h3-line-height: 1.4;
+  --h3-color: currentColor;
+
+  --h4-font: var(--font-content);
+  --h4-weight: 600;
+  --h4-style: normal;
+  --h4-variant: normal;
+  --h4-letter-spacing: normal;
+  --h4-line-height: 1.45;
+  --h4-color: currentColor;
+
+  --h5-font: var(--font-content);
+  --h5-weight: 600;
+  --h5-style: normal;
+  --h5-variant: normal;
+  --h5-letter-spacing: normal;
+  --h5-line-height: 1.5;
+  --h5-color: currentColor;
+
+  --h6-font: var(--font-content);
+  --h6-weight: 600;
+  --h6-style: normal;
+  --h6-variant: normal;
+  --h6-letter-spacing: normal;
+  --h6-line-height: 1.5;
+  --h6-color: var(--muted-foreground);
+
+  --paragraph-spacing: 0.625rem;
+
+  --list-indent: 1.25rem;
+  --list-indent-ordered: 1.5rem;
+  --list-item-spacing: 0.25rem;
+  --list-marker-color: var(--muted-foreground);
+  --checkbox-size: 0.95rem;
+  --checkbox-color: var(--brand);
+  --checklist-done-color: var(--muted-foreground);
+
+  --link-color: var(--brand);
+  --link-decoration: underline;
+  --link-decoration-color: color-mix(in srgb, var(--brand) 40%, transparent);
+  --link-decoration-color-hover: var(--brand);
+  --link-underline-offset: 2px;
+  --mention-color: var(--primary);
+  --mention-weight: 600;
+  --bold-weight: 600;
+  --bold-color: currentColor;
+  --italic-color: currentColor;
+  --strikethrough-color: var(--muted-foreground);
+  --highlight-background: color-mix(in srgb, #facc15 45%, transparent);
+  --highlight-radius: 0.2em;
+
+  --blockquote-border-width: 3px;
+  --blockquote-border-color: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+  --blockquote-padding: 0.75rem;
+  --blockquote-color: var(--muted-foreground);
+  --blockquote-background: transparent;
+  --blockquote-style: italic;
+  --hr-color: var(--border);
+  --hr-thickness: 1px;
+
+  --table-border-width: 1px;
+  --table-border-color: var(--border);
+  --table-radius: var(--radius);
+  --table-header-background: color-mix(in srgb, var(--muted) 50%, transparent);
+  --table-header-color: var(--muted-foreground);
+  --table-header-weight: 500;
+  --table-row-hover-background: color-mix(in srgb, var(--muted) 30%, transparent);
+  --table-cell-padding: 0.5rem 0.75rem;
+
+  /* 12  行内代码、代码块与语法高亮 */
+  --code-background: color-mix(in srgb, var(--foreground) 3%, transparent);
+  --code-border-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --code-color: color-mix(in srgb, var(--foreground) 75%, transparent);
+  --code-padding: 0.125rem 0.375rem;
+  --code-radius: var(--radius-sm);
+  --code-block-background: var(--muted);
+  --code-block-border: none;
+  --code-block-radius: var(--radius);
+  --code-block-padding: 0.75rem 1rem;
+  --code-block-color: var(--foreground);
+  --code-block-line-height: 1.6;
+
+  --code-keyword: oklch(0.7 0.14 255);
+  --code-string: oklch(0.7 0.14 155);
+  --code-comment: var(--muted-foreground);
+  --code-number: oklch(0.72 0.14 30);
+  --code-function: oklch(0.72 0.12 280);
+  --code-property: oklch(0.72 0.1 60);
+  --code-variable: oklch(0.72 0.12 20);
+  --code-type: oklch(0.72 0.12 200);
+  --code-deletion: oklch(0.7 0.18 25);
+  --code-tag: oklch(0.72 0.14 255);
+  --code-punctuation: var(--muted-foreground);
+}
+
+/* 在编辑器内部解析字号，让标题和代码跟随“外观”中的正文字号。 */
+.theme-dark .rich-text-editor {
+  --text-micro: calc(11px * var(--content-size));
+  --text-micro--line-height: calc(15px * var(--content-size));
+  --text-caption: calc(12px * var(--content-size));
+  --text-caption--line-height: calc(16px * var(--content-size));
+  --text-label: calc(13px * var(--content-size));
+  --text-label--line-height: calc(18px * var(--content-size));
+  --text-body: calc(14px * var(--content-size));
+  --text-body--line-height: calc(20px * var(--content-size));
+  --text-body-lg: calc(15px * var(--content-size));
+  --text-body-lg--line-height: calc(22px * var(--content-size));
+  --text-title-sm: calc(16px * var(--content-size));
+  --text-title-sm--line-height: calc(24px * var(--content-size));
+  --text-title: calc(18px * var(--content-size));
+  --text-title--line-height: calc(28px * var(--content-size));
+  --text-display-sm: calc(24px * var(--content-size));
+  --text-display-sm--line-height: calc(32px * var(--content-size));
+
+  --h1-size: var(--text-display-sm);
+  --h2-size: var(--text-title);
+  --h3-size: var(--text-body-lg);
+  --h4-size: var(--text-body);
+  --h5-size: var(--text-label);
+  --h6-size: var(--text-caption);
+  --code-font-size: var(--text-body);
+  --code-block-font-size: var(--text-label);
+}
+
+/* 浅色界面内的深色区域（附件预览、深色弹窗等）。
+   这些组件默认就地计算颜色。在此重新引用局部的深色变量，避免继承浅色结果。 */
+.theme-light .dark {
+  --button-primary: var(--primary);
+  --button-primary-foreground: var(--primary-foreground);
+  --status-backlog: var(--muted-foreground);
+  --status-todo: var(--muted-foreground);
+  --status-in-progress: var(--warning);
+  --status-in-review: var(--success);
+  --status-done: var(--info);
+  --status-blocked: var(--destructive);
+  --status-cancelled: var(--muted-foreground);
+  --priority-urgent: var(--destructive);
+  --priority-medium: var(--warning);
+  --priority-low: var(--info);
+  --priority-none: var(--muted-foreground);
+  --pr-open: oklch(76.5% 0.177 163.223);
+  --pr-merged: oklch(70.2% 0.183 293.541);
+  --pr-closed: oklch(71.2% 0.194 13.428);
+  --menu-item-hover-background: var(--accent);
+  --menu-item-hover-color: var(--accent-foreground);
+  --display-chip-pressed-background: var(--input);
+  --display-chip-pressed-color: var(--foreground);
+  --switch-checked-background: var(--primary);
+  --switch-unchecked-background: color-mix(in oklab, var(--input) 80%, transparent);
+  --switch-checked-thumb: var(--primary-foreground);
+  --switch-unchecked-thumb: var(--foreground);
+  --floating-border-color: color-mix(in oklab, var(--surface-border), var(--foreground) 6%);
+  --page-border-color: var(--surface-border);
+  --page-shadow: var(--surface-shadow);
+  --rail-item-color: var(--muted-foreground);
+  --rail-item-active-background: var(--sidebar-accent);
+  --rail-item-active-color: var(--sidebar-accent-foreground);
+  --nav-item-color: var(--muted-foreground);
+  --nav-item-hover-background: var(--surface-hover);
+  --nav-item-hover-color: var(--foreground);
+  --nav-item-active-background: var(--surface-selected);
+  --nav-item-active-color: var(--surface-selected-foreground);
+  --issue-row-hover-background: var(--surface-hover);
+  --issue-row-selected-background: var(--surface-selected);
+  --issue-row-identifier-color: var(--muted-foreground);
+  --issue-group-header-background: var(--muted);
+  --issue-group-header-hover-background: var(--accent);
+  --board-column-background: color-mix(in oklab, var(--muted) 40%, transparent);
+  --board-card-background: var(--surface);
+  --board-card-hover-background: var(--surface-hover);
+  --board-card-border-color: var(--surface-border);
+  --board-card-shadow: var(--surface-shadow);
+  --h6-color: var(--muted-foreground);
+  --list-marker-color: var(--muted-foreground);
+  --checkbox-color: var(--brand);
+  --checklist-done-color: var(--muted-foreground);
+  --link-color: var(--brand);
+  --link-decoration-color: color-mix(in srgb, var(--brand) 40%, transparent);
+  --link-decoration-color-hover: var(--brand);
+  --mention-color: var(--primary);
+  --strikethrough-color: var(--muted-foreground);
+  --blockquote-border-color: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+  --blockquote-color: var(--muted-foreground);
+  --hr-color: var(--border);
+  --table-border-color: var(--border);
+  --table-header-background: color-mix(in srgb, var(--muted) 50%, transparent);
+  --table-header-color: var(--muted-foreground);
+  --table-row-hover-background: color-mix(in srgb, var(--muted) 30%, transparent);
+  --code-background: color-mix(in srgb, var(--foreground) 3%, transparent);
+  --code-border-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --code-color: color-mix(in srgb, var(--foreground) 75%, transparent);
+  --code-block-background: var(--muted);
+  --code-block-color: var(--foreground);
+  --code-keyword: oklch(0.7 0.14 255);
+  --code-string: oklch(0.7 0.14 155);
+  --code-comment: var(--muted-foreground);
+  --code-number: oklch(0.72 0.14 30);
+  --code-function: oklch(0.72 0.12 280);
+  --code-property: oklch(0.72 0.1 60);
+  --code-variable: oklch(0.72 0.12 20);
+  --code-type: oklch(0.72 0.12 200);
+  --code-deletion: oklch(0.7 0.18 25);
+  --code-tag: oklch(0.72 0.14 255);
+  --code-punctuation: var(--muted-foreground);
+}
+
+/* Multica 为所有自定义主题额外覆盖主按钮。保留普通按钮的交互效果，
+   也让自带特殊颜色或边框的按钮继续使用自身样式。 */
+:root[data-theme] [data-slot="button"][data-variant="default"]:not(.bg-primary),
+:root[data-theme] [data-slot="button"][data-variant="default"]:not(:disabled):hover {
+  background-color: revert-layer;
+}
+
+:root[data-theme] [data-slot="button"][data-variant="default"]:not(.text-primary-foreground) {
+  color: revert-layer;
+}
+
+:root[data-theme] [data-slot="button"][data-variant="default"]:is(:not(.border-transparent), :focus-visible, [aria-invalid="true"]) {
+  border-color: revert-layer;
+}
+
+@media (hover: hover) {
+  :root[data-theme] [data-slot="button"][data-variant="default"][class~="hover:bg-primary/90"]:hover {
+    background-color: color-mix(in oklab, var(--button-primary) 90%, transparent);
+  }
+}
+
+:root[data-theme] [data-slot="button"][data-variant="default"][class~="active:bg-primary/80"]:active {
+  background-color: color-mix(in oklab, var(--button-primary) 80%, transparent);
+}

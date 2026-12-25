@@ -1,0 +1,7 @@
+{
+  "apiVersion": 1,
+  "id": "default-full",
+  "name": "Default Full",
+  "version": "0.17.0",
+  "description": "Multica 0.17.0 默认主题的可编辑副本。浅色与深色独立配置，保留标签原色、阅读区自适应边距和个人外观设置。"
+}
