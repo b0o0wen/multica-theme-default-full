@@ -41,7 +41,7 @@
   --accent-foreground: oklch(21% .006 285.885);
   --border: oklch(94.5% .003 286.32);
   --input: oklch(92% .004 286.32);
-  --ring: oklch(70.5% .015 286.067);
+  --ring: oklch(58% .015 286.067);
 
   --sidebar: oklch(96.4435% .001327 286.375);
   --sidebar-foreground: oklch(14.1% .005 285.823);
@@ -59,7 +59,7 @@
   --button-primary-border: transparent;  /* 默认按钮使用透明边框 */
   --destructive: oklch(57.7% .245 27.325);
   --success: oklch(55% .16 145);
-  --warning: oklch(75% .16 85);
+  --warning: oklch(55% .15 80);
   --info: oklch(55% .18 250);
 
   --chart-1: oklch(55% .16 255);
@@ -887,4 +887,85 @@
 
 :root[data-theme] [data-slot="button"][data-variant="default"][class~="active:bg-primary/80"]:active {
   background-color: color-mix(in oklab, var(--button-primary) 80%, transparent);
+}
+
+/* =====================  0.17.0 左侧图标栏样式（0.17.3 兼容补丁）  ===================== */
+/* 0.17.3 桌面端把 rail 改成 48px 宽、32px 按钮、16px 图标且隐藏文字；
+   这里按 0.17.0 的 56px 宽、48px 按钮、20px 图标和图标下方文字恢复。
+   依赖 0.17.3 当前 DOM 与工具类，客户端升级后可能需要调整。 */
+[data-mc="app-rail"] {
+  width: 3.5rem;
+  padding-top: 15px;
+  padding-bottom: 0.625rem;
+}
+/* 桌面端 rail 顶部有 40px 的窗口工具栏占位；0.17.0 用 7px 让 34px 头像居中 */
+[data-mc="app-rail"]:has(> div.h-10) {
+  padding-top: 7px;
+}
+[data-mc="app-rail"] > div.my-3 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+[data-mc="app-rail"] ul {
+  gap: 0.125rem;
+}
+[data-mc="app-rail"] ul > li > a {
+  width: 3rem;
+  height: 3rem;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-mc="app-rail"] ul > li > a > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+[data-mc="app-rail"] ul > li > a > span.sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0 0.125rem;
+  overflow: hidden;
+  clip: auto;
+  clip-path: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text-micro);
+  line-height: 14px;
+  max-width: 100%;
+}
+/* 工作区头像 34px（0.17.3 为 28px） */
+[data-mc="app-rail"] button.size-7 {
+  width: 2.125rem;
+  height: 2.125rem;
+}
+[data-mc="app-rail"] button.size-7 > img,
+[data-mc="app-rail"] button.size-7 > span:not(.absolute) {
+  width: 2.125rem;
+  height: 2.125rem;
+}
+[data-mc="app-rail"] button.size-7 > span:not(.absolute) {
+  font-size: var(--text-body);
+}
+/* 工具图标按钮 36px、图标 18px（0.17.3 为 32px、16px） */
+[data-mc="app-rail"] button.size-8,
+[data-mc="app-rail"] a.size-8:not([data-space]) {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+[data-mc="app-rail"] button.size-8 > svg,
+[data-mc="app-rail"] a.size-8:not([data-space]) > svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+/* 未读徽标位置回到 0.17.0 */
+[data-mc="app-rail"] ul > li > a > span.bg-warning {
+  top: 0.25rem;
+  right: 0.75rem;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+[data-mc="app-rail"] ul > li > a > span.absolute.flex {
+  top: 0;
+  right: 0.25rem;
 }
